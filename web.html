@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      th,
+      td,
+      tbody,
+      caption {
+        border: 1px solid #5218d0;
+        border-collapse: collapse;
+        padding: 0.5rem;
+      }
+    </style>
+    <title>api test</title>
+  </head>
+  <body>
+    <h1>Yahoo-Finance</h1>
+    <h1>ราคาหุ้นวันนี้</h1>
+
+    <table>
+      <tr>
+        <th>Symbol</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Change</th>
+      </tr>
+      <tbody class="tbody"></tbody>
+    </table>
+
+    <script>
+      async function loadData() {
+        const url = "http://localhost:3000/api/stock/AAPL";
+        const response = await fetch(url);
+        const data = await response.json();
+        let userInfo = document.querySelector(".tbody");
+
+        data.forEach((element) => {
+          const { symbol, name, price, change } = element;
+          let newRow = `
+        <tr>
+        <td>${symbol}</td>
+        <td>${name}</td>
+        <td>${price}</td>
+        <td>${change}</td>
+        </tr>
+        `;
+          userInfo.innerHTML += newRow;
+        });
+      }
+
+      loadData();
+    </script>
+  </body>
+</html>
